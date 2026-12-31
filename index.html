@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ada kiriman untukmu</title>
+    <meta name="description" content="Goyangkan bola saljunya, lalu bantu rubah kurir mengantar surat." />
+    <meta name="theme-color" content="#14213D" />
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Ada kiriman untukmu" />
+    <meta property="og:description" content="Goyangkan bola saljunya, lalu bantu rubah kurir mengantar surat." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="scene" aria-hidden="true"><canvas id="canvas"></canvas></div>
+
+    <main id="overlay" data-phase="loading">
+      <h1 id="title" tabindex="-1">Ada kiriman untukmu.</h1>
+      <p id="hint">Sebentar, bola saljunya sedang disiapkan.</p>
+      <div class="controls">
+        <button id="shake" class="button" type="button" disabled>Goyangkan</button>
+        <div id="houses" role="group" aria-label="Pilih rumah" hidden></div>
+        <div id="task" role="group" aria-label="Tugas" hidden></div>
+      </div>
+      <p id="status" class="sr-only" role="status"></p>
+      <button id="leave" class="link" type="button" hidden>Kembali ke desa</button>
+      <button id="skip" class="link" type="button">Langsung baca ucapan</button>
+    </main>
+
+    <button id="mute" class="mute" type="button" aria-pressed="false" aria-label="Bisukan suara">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="off" d="m16 9.5 5 5m0-5-5 5" /></svg>
+    </button>
+
+    <dialog id="letter" aria-labelledby="letter-message">
+      <div class="card">
+        <button id="letter-close" class="close" type="button" aria-label="Tutup surat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+
+        <section id="face-letter">
+          <svg class="stamp" viewBox="0 0 64 76" aria-hidden="true">
+            <rect class="paper" x="2" y="2" width="60" height="72" />
+            <rect class="night" x="8" y="8" width="48" height="60" />
+            <path class="snow" d="M8 56q12-7 24-3t24-2v17H8z" />
+            <path class="roof" d="M17 41 32 27l15 14z" /><path class="wall" d="M21 41h22v14H21z" />
+            <path class="glow" d="M28 45h8v7h-8z" />
+          </svg>
+          <p id="letter-message" tabindex="-1"></p>
+          <p id="letter-closing"></p>
+          <div class="actions">
+            <button id="reply-open" class="button" type="button">Balas ucapan ini</button>
+            <button id="again" class="button quiet" type="button">Goyangkan lagi</button>
+          </div>
+        </section>
+
+        <form id="face-reply" novalidate hidden>
+          <h2>Tulis balasan</h2>
+          <p id="reply-note">Balasan ini hanya dibaca oleh pengirim ucapan.</p>
+          <label for="reply-message">Pesan</label>
+          <textarea id="reply-message" name="message" rows="3" maxlength="500" required aria-describedby="reply-error reply-count"></textarea>
+          <p id="reply-count" class="count"></p>
+          <label for="reply-name">Nama <span>(boleh dikosongkan)</span></label>
+          <input id="reply-name" name="name" type="text" maxlength="40" autocomplete="nickname" />
+          <div class="trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Jangan diisi" /></div>
+          <p id="reply-error" role="alert"></p>
+          <div class="actions">
+            <button id="reply-send" class="button" type="submit">Kirim balasan</button>
+            <button id="reply-back" class="button quiet" type="button">Kembali ke surat</button>
+          </div>
+        </form>
+
+        <section id="face-sent" hidden>
+          <h2 id="sent-title" tabindex="-1">Balasanmu sudah terkirim. Terima kasih!</h2>
+          <div class="actions"><button id="sent-again" class="button" type="button">Goyangkan lagi</button></div>
+        </section>
+      </div>
+    </dialog>
+
+    <noscript><p class="noscript">Selamat Natal dan Tahun Baru 2027. Aktifkan JavaScript untuk membuka bola saljunya.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
