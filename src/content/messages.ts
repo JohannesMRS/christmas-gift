@@ -1,29 +1,29 @@
 // Satu-satunya file yang perlu diubah untuk mengganti isi surat.
 // Satu baris = satu surat. Urutannya dikocok otomatis untuk setiap pengunjung.
 export const messages: string[] = [
-  'Semoga 2027 memperlakukanmu dengan sedikit lebih lembut. Semoga hal-hal yang kemarin terasa berat perlahan menemukan jalan keluarnya. Namun, kalau ternyata dunia masih belum cukup ramah kepadamu, jangan sungkan bercerita. Kita omeli dunia itu bersama-sama.',
+  'Semoga 2027 menjadi tahun yang lebih ramah untuk kita semua. Semoga hal-hal yang kemarin terasa berat perlahan menemukan jalan keluarnya. Kalau dunia masih belum cukup bersahabat, setidaknya semoga kita selalu punya alasan untuk tetap tertawa dan melanjutkan perjalanan.',
 
-  'Terima kasih sudah menjadi salah satu orang baik yang kutemui sepanjang tahun ini. Terlebih pada hari-hari ketika mungkin dirimu sendiri sedang tidak baik-baik saja, tetapi masih berusaha memberikan kebaikan kepada orang lain. Semoga segala kebaikan yang pernah kamu tanam menemukan jalannya untuk kembali kepadamu.',
+  'Terima kasih sudah menjadi bagian dari cerita di tahun ini. Mungkin kita tidak selalu menyadari betapa sederhananya kehadiran seseorang bisa memberikan warna dalam perjalanan orang lain. Semoga segala kebaikan yang pernah dibagikan sepanjang tahun ini kembali dalam bentuk kebahagiaan yang berlipat ganda.',
 
-  'Semoga di tahun yang baru, waktu istirahatmu semakin cukup, isi dompetmu semakin bersahabat, dan segala urusanmu dipermudah. Semoga pesan-pesan pentingmu tidak lagi dibiarkan menggantung terlalu lama, dan semoga ada lebih banyak alasan untuk tersenyum daripada menghela napas.',
+  'Semoga tahun depan tidur semakin cukup, dompet semakin aman, pekerjaan semakin lancar, tugas tidak menumpuk di akhir deadline, dan chat penting tidak lagi berakhir dengan centang dua tanpa balasan. Semoga hidup sedikit lebih bersahabat di tahun 2027.',
 
-  'Hei, lihatlah, kamu berhasil sampai di penghujung tahun. Mungkin tidak semua berjalan sesuai rencana, mungkin ada banyak hal yang harus kamu relakan, dan mungkin ada beberapa hari yang hanya bisa kamu lewati dengan bertahan. Namun, percayalah, sampai di titik ini bukanlah perkara kecil. Kamu pantas merayakan dirimu sendiri.',
+  'Kita sudah sampai di penghujung 2026. Terlepas dari seberapa banyak target yang berhasil dicapai atau rencana yang harus tertunda, berhasil melewati satu tahun penuh dengan segala ceritanya saja sudah menjadi sesuatu yang layak dirayakan.',
 
-  'Semoga rumahmu selalu menjadi tempat paling nyaman untuk kembali, meja makanmu tidak pernah kekurangan cerita dan makanan, serta orang-orang tersayang selalu berada dalam keadaan baik. Dan satu lagi, semoga pertanyaan legendaris seperti "kapan nikah?" bisa sedikit mengambil cuti di tahun 2027.',
+  'Semoga di tahun 2027 rumah selalu dipenuhi kehangatan, meja makan tidak pernah kekurangan makanan, rezeki semakin lancar, dan waktu bersama orang-orang tersayang semakin banyak. Satu lagi, semoga pertanyaan legendaris "kapan nikah?" juga ikut libur tahun depan.',
 
-  'Untuk segala sesuatu yang belum sempat kamu selesaikan di tahun 2026, tidak perlu terlalu keras kepada dirimu sendiri. Tidak semua hal harus menemukan jawabannya hari ini. Beberapa perjalanan memang membutuhkan waktu lebih panjang. Ingat, pergantian tahun bukanlah tenggat untuk menjadi sempurna. Pelan-pelan saja, kamu tetap sedang bertumbuh.',
+  'Untuk segala sesuatu yang belum selesai di 2026, tidak perlu terburu-buru menyelesaikannya hanya karena kalender sudah berganti. Tidak semua hal punya waktunya masing-masing, dan tidak semua perjalanan harus sampai di tujuan dalam waktu yang bersamaan. Pelan-pelan saja, tahun baru bukan tenggat untuk menjadi sempurna.',
 
-  'Semoga salah satu kabar baik yang selama ini diam-diam kamu tunggu akhirnya menemukan jalan untuk sampai kepadamu di tahun 2027. Entah tentang pekerjaan, pendidikan, keluarga, impian, atau sesuatu yang selama ini hanya berani kamu titipkan dalam doa. Semoga kali ini semesta tidak membuatmu menunggu terlalu lama.',
+  'Semoga ada banyak kabar baik yang datang di tahun 2027. Tentang pendidikan, pekerjaan, keluarga, impian, maupun hal-hal sederhana yang selama ini dinantikan. Semoga satu per satu harapan menemukan jalannya, bahkan mungkin datang dari arah yang sama sekali tidak pernah diduga.',
 
-  'Mungkin kita tidak selalu punya kesempatan untuk bertemu, tidak selalu punya waktu untuk bertukar cerita, bahkan terkadang hanya saling mengetahui kabar dari kejauhan. Namun, aku ingin kamu tahu bahwa aku senang pernah mengenalmu dan bisa memasukkan namamu ke dalam daftar orang-orang yang ingin kusampaikan doa baik di penghujung tahun ini. Semoga kita tetap punya cerita di tahun-tahun berikutnya.',
+  'Mungkin sepanjang tahun ini kita tidak selalu punya kesempatan untuk bertemu atau bertukar cerita. Namun, senang rasanya mengetahui bahwa ada banyak orang yang pernah menjadi bagian dari perjalanan 2026. Terima kasih sudah menjadi salah satunya. Semoga di tahun berikutnya kita masih punya kesempatan untuk berbagi cerita dan menciptakan kenangan baru.',
 
-  'Semoga di tahun 2027 kamu punya lebih banyak alasan untuk tertawa. Tertawa sampai lupa dengan hal-hal yang kemarin membuatmu pusing, tertawa sampai perutmu sakit, dan tertawa karena hal-hal sederhana yang ternyata mampu membuat hari terasa begitu menyenangkan. Semoga kebahagiaan tidak lagi menjadi sesuatu yang harus kamu cari terlalu jauh.',
+  'Semoga tahun 2027 dipenuhi lebih banyak tawa daripada keluhan, lebih banyak cerita menyenangkan daripada drama, dan lebih banyak momen sederhana yang membuat hari terasa istimewa. Semoga kita semakin sering tertawa sampai lupa kalau sebelumnya sedang memikirkan banyak hal.',
 
-  'Tahun depan, mari kita usahakan untuk benar-benar bertemu. Jangan lagi hanya berakhir dengan kalimat "nanti kalau ada waktu" atau "kapan-kapan kita ketemu". Sebab, terkadang waktu memang tidak pernah benar-benar luang kalau kita tidak sengaja meluangkannya. Semoga 2027 memberikan kita kesempatan untuk menciptakan cerita baru, bukan sekadar mengulang janji yang sama.',
+  'Tahun depan, mari lebih sering meluangkan waktu untuk bertemu. Jangan sampai hubungan pertemanan hanya bertahan melalui story Instagram, saling melihat status WhatsApp, dan ucapan "kapan-kapan kita kumpul". Semoga 2027 benar-benar menjadi tahun penuh pertemuan, bukan sekadar rencana pertemuan.',
 
-  'Semoga sepanjang 2027 kamu selalu dikelilingi orang-orang yang kehadirannya terasa seperti rumah. Orang-orang yang tidak mengharuskanmu berpura-pura kuat, yang bisa mendengarkan tanpa buru-buru menghakimi, dan yang membuatmu merasa diterima bahkan ketika sedang tidak menjadi versi terbaik dirimu. Sebab, hidup sudah cukup melelahkan tanpa harus merasa sendirian di dalamnya.',
+  'Semoga kita selalu dipertemukan dengan orang-orang baik, lingkungan yang mendukung, dan pertemanan yang membawa banyak hal positif. Semoga ke mana pun perjalanan membawa kita nantinya, selalu ada tempat untuk pulang, orang untuk berbagi cerita, dan alasan untuk merasa bersyukur.',
 
-  'Kalau ternyata 2026 menjadi tahun yang cukup berat untukmu, aku harap malam ini bisa menjadi jeda kecil untuk segala lelah yang sudah kamu kumpulkan. Tidak apa-apa jika ada tangis, penyesalan, atau cerita yang belum selesai. Biarkan semuanya menjadi bagian dari perjalananmu. Semoga ketika kalender berganti, ada sedikit ketenangan yang ikut datang. Kamu sudah berusaha sejauh ini, dan semoga tahun depan lebih banyak menghadirkan alasan untuk bersyukur daripada alasan untuk bersedih.',
+  'Kalau 2026 terasa cukup berat, semoga pergantian tahun ini membawa sedikit ruang untuk bernapas. Tidak semua hal harus dikenang dengan senyuman, dan tidak semua cerita harus berakhir sesuai harapan. Apa pun yang terjadi sepanjang tahun ini, semoga kita bisa mengambil pelajarannya, melepaskan yang perlu dilepaskan, dan menyambut 2027 dengan hati yang lebih lapang.',
 ];
 
 export const closing = 'Selamat Natal dan Tahun Baru 2027'
