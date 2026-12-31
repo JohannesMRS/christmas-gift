@@ -69,4 +69,53 @@ describe('POST /api/reply', () => {
     vi.stubEnv('TELEGRAM_BOT_TOKEN', '')
     expect((await post({ message: 'halo' })).status).toBe(503)
   })
+
+  describe('saat Telegram sedang ramai', () => {
+    const busy = (seconds: number) => new Response(JSON.stringify({ ok: false, error_code: 429, parameters: { retry_after: seconds } }), { status: 429 })
+    beforeEach(() => { vi.useFakeTimers() })
+    afterEach(() => { vi.useRealTimers() })
+
+    it('menunggu sesuai permintaan Telegram lalu mengirim ulang', async () => {
+      telegram.mockResolvedValueOnce(busy(3))
+      const result = post({ message: 'halo' })
+      await vi.advanceTimersByTimeAsync(2900)
+      expect(telegram).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersByTimeAsync(5000)
+      expect((await result).status).toBe(200)
+      expect(telegram).toHaveBeenCalledTimes(2)
+    })
+    it('menyerah dengan status 429 jika waktu tunggunya terlalu lama', async () => {
+      telegram.mockImplementation(async () => busy(300))
+      const res = await post({ message: 'halo' })
+      expect(res.status).toBe(429)
+      expect(telegram).toHaveBeenCalledTimes(1)
+    })
+    it('tidak mengirim ulang saat koneksi putus, supaya tidak ada pesan ganda', async () => {
+      telegram.mockRejectedValue(new Error('putus'))
+      expect((await post({ message: 'halo' })).status).toBe(502)
+      expect(telegram).toHaveBeenCalledTimes(1)
+    })
+    it('menyampaikan 30 balasan yang dikirim bersamaan, masing-masing tepat sekali', async () => {
+      const received: string[] = []
+      let free = 0
+      telegram.mockImplementation(async (_url: string, init: { body: string }) => {
+        if (Date.now() < free) return busy(1)
+        free = Date.now() + 1000 // satu pesan per detik
+        received.push(JSON.parse(init.body).text)
+        return new Response('{"ok":true}')
+      })
+      const all = Promise.all(Array.from({ length: 30 }, async (_, i) => {
+        // Form di browser mencoba lagi jika server menjawab 429
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const { status } = await post({ message: `pesan ${i}` })
+          if (status !== 429) return status
+        }
+        return 429
+      }))
+      await vi.advanceTimersByTimeAsync(180_000)
+      expect(new Set(await all)).toEqual(new Set([200]))
+      expect(received).toHaveLength(30)
+      expect(new Set(received).size).toBe(30)
+    })
+  })
 })

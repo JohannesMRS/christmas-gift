@@ -27,13 +27,17 @@ export function createReplyForm(onSent: () => void) {
     send.disabled = true
     send.textContent = 'Mengirim...'
     showError('')
+    // Kalau lama, berarti Telegram sedang ramai dan server masih mencoba.
+    const slow = setTimeout(() => { send.textContent = 'Sedang ramai, sebentar...' }, 5000)
+    const attempt = () => fetch('/api/reply', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ...result.value, website: data.website }),
+      signal: AbortSignal.timeout(55000),
+    })
     try {
-      const res = await fetch('/api/reply', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...result.value, website: data.website }),
-        signal: AbortSignal.timeout(12000),
-      })
+      let res = await attempt()
+      for (let retry = 0; res.status === 429 && retry < 2; retry++) res = await attempt()
       // Cek isi jawaban juga, supaya halaman HTML dari server lain tidak dianggap sukses.
       if (!res.ok || !(await res.json()).ok) throw new Error()
       form.reset()
@@ -44,6 +48,7 @@ export function createReplyForm(onSent: () => void) {
       showError('Balasanmu belum terkirim. Cek koneksimu, lalu coba lagi. Tulisanmu masih ada di sini.')
       send.textContent = 'Coba lagi'
     } finally {
+      clearTimeout(slow)
       sending = false
       send.disabled = false
     }
